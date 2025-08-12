@@ -1,0 +1,38 @@
+import Bank_system.Bank;
+import java.util.Scanner;
+
+public class main {
+    public static void main(String[] args) {
+        Bank bank = new Bank();
+        Scanner scan = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("""
+                    --------------- Welcome to Standard Chartered Bank ---------------
+                    1- Create an Account
+                    2- View All Accounts
+                    3- Perform Transactions on an Account
+                    4- Delete an Account
+                    5- Quit
+                    """);
+            System.out.print("Your Choice: ");
+            int choice = scan.nextInt();
+
+            switch (choice) {
+                case 1 -> bank.createAccount();
+                case 2 -> bank.availableAcconuts();
+                case 3 -> bank.operateOnAnAccount();
+                case 4 -> bank.deleteAccount();
+                case 5 -> {
+                    System.out.println("Thank you for choosing us. Have a nice day");
+                    break;
+                }
+                default -> System.out.println("Invalid Choice\n");
+            }
+        }
+
+        
+        scan.close();
+
+    }
+}
