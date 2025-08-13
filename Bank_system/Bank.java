@@ -30,9 +30,7 @@ public class Bank {
         }
     }
 
-    public Account createAccount(){
-        Scanner scan = new Scanner(System.in).useLocale(Locale.US);
-
+    public Account createAccount(Scanner scan){
         // Infos of the account
         System.out.print("Enter the name of the account's owner: ");
         String owner = scan.nextLine();
@@ -43,10 +41,8 @@ public class Bank {
         // adding it to the database
         accountDatabase.add(account);
         System.out.printf("New Account created. Here are the informations: \n%s", account);
-        scan.close();
 
         return account;
-
     }
 
     public void availableAcconuts(){
@@ -63,9 +59,7 @@ public class Bank {
  
     }
 
-    public void operateOnAnAccount(){
-        Scanner scan = new Scanner(System.in);
-
+    public void operateOnAnAccount(Scanner scan){
         System.out.print("Enter the Number of the account you want to delete: ");
         String matriculation1 = scan.nextLine();
 
@@ -87,22 +81,27 @@ public class Bank {
             int choice = scan.nextInt();
 
             switch (choice) {
-                case 1 -> account.deposit();
-                case 2 -> account.withdraw();
+                case 1 -> {
+                    System.out.print("Enter the amount to deposit: ");
+                    double amount1 = scan.nextDouble();
+                    account.deposit(amount1);
+                }
+                case 2 -> {
+                    System.out.print("Enter the amount to withdraw: ");
+                    double amount2 = scan.nextDouble();
+                    account.withdraw(amount2);
+                }
                 case 3 -> account.checkBalance();
                 case 4 -> {
-                    break;
+                    return;
                 }
                 default -> System.out.println("Invalid Input\n");
             }
         }
 
-        scan.close();
     }
 
-    public void deleteAccount(){
-        Scanner scan = new Scanner(System.in);
-
+    public void deleteAccount(Scanner scan){
         System.out.print("Enter the Number of the account you want to delete: ");
         String matriculation2 = scan.nextLine();
 
@@ -113,6 +112,5 @@ public class Bank {
         }
         System.out.printf("Account N° %s has been succesfully deleted\n", matriculation2);
 
-        scan.close();
     }
 }

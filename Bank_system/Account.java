@@ -1,8 +1,5 @@
 package Bank_system;
 
-import java.util.Scanner;
-import java.util.Locale;
-
 public class Account{
     String accountNumber, accountOwner;
     double balance;
@@ -20,28 +17,15 @@ public class Account{
         return format;
     }
 
-    public void deposit(){
-        Scanner scan = new Scanner(System.in).useLocale(Locale.US);
-
-        System.out.print("Enter the amount to deposit: ");
-        double amount = scan.nextDouble();
-        scan.next();
+    public void deposit(double amount){
         this.balance += amount;
         System.out.printf("Deposit successfully done.\nActual Balance: %.2f €\n", this.balance);
 
-        scan.close();
     }
 
-    public void withdraw(){
-        Scanner scan = new Scanner(System.in).useLocale(Locale.US);
-
-        System.out.print("Enter the amount to withdraw: ");
-        double amount = scan.nextDouble();
-        scan.next();
+    public void withdraw(double amount){
         this.balance -= amount;
         System.out.printf("Withdrawal successfully done.\nActual Balance: %.2f\n €", this.balance);
-
-        scan.close();
     }
 
     public void checkBalance(){

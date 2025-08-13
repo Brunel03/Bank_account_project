@@ -19,20 +19,19 @@ public class main {
             int choice = scan.nextInt();
 
             switch (choice) {
-                case 1 -> bank.createAccount();
+                case 1 -> bank.createAccount(scan);
                 case 2 -> bank.availableAcconuts();
-                case 3 -> bank.operateOnAnAccount();
-                case 4 -> bank.deleteAccount();
+                case 3 -> bank.operateOnAnAccount(scan);
+                case 4 -> bank.deleteAccount(scan);
                 case 5 -> {
                     System.out.println("Thank you for choosing us. Have a nice day");
-                    break;
+                    scan.close();
+                    return;
                 }
                 default -> System.out.println("Invalid Choice\n");
             }
         }
-
         
-        scan.close();
 
     }
 }
