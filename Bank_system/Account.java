@@ -30,24 +30,31 @@ public class Account{
     }
 
     public void deposit(double amount){
+        if (amount < 0 ) {
+            System.out.println("The Amount to withdraw should be positive\n\n");
+            return;
+        }
+
         this.balance += amount;
-        System.out.printf("Deposit successfully done.\nActual Balance: %.2f €\n", this.balance);
+        System.out.printf("Deposit successfully done.\nActual Balance: %.2f €\n\n", this.balance);
 
     }
 
     public void withdraw(double amount){
+        if (amount < 0 ) {
+            System.out.println("The Amount to withdraw should be positive\n\n");
+            return;
+        }else if (amount > this.balance) {
+            System.out.println("You don't have enough money to withdraw this amount\n\n");
+            return;
+        }
+
         this.balance -= amount;
-        System.out.printf("Withdrawal successfully done.\nActual Balance: %.2f\n €", this.balance);
+        System.out.printf("Withdrawal successfully done.\nActual Balance: %.2f €\n\n", this.balance);
     }
 
     public void checkBalance(){
-        System.out.printf("Actual Balance: %.2f €\n", this.balance);
+        System.out.printf("Actual Balance: %.2f €\n\n", this.balance);
     }
 
-    public static void main(String[] args) {
-        Account account1 = new Account("1001-287465640-18", "Robert Thomson", 10000);
-        System.out.println(account1);
-        System.out.println(account1.getAccountNumber());
-
-    }
 }
