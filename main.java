@@ -1,14 +1,15 @@
 import Bank_system.Bank;
 import java.util.Scanner;
+import java.util.Locale;
 
 public class main {
     public static void main(String[] args) {
         Bank bank = new Bank();
-        Scanner scan = new Scanner(System.in);
+        Scanner scan = new Scanner(System.in).useLocale(Locale.US);
 
         while (true) {
             System.out.println("""
-                    --------------- Welcome to Standard Chartered Bank ---------------
+                    \n--------------- Welcome to Standard Chartered Bank ---------------
                     1- Create an Account
                     2- View All Accounts
                     3- Perform Transactions on an Account
@@ -17,6 +18,7 @@ public class main {
                     """);
             System.out.print("Your Choice: ");
             int choice = scan.nextInt();
+            scan.nextLine();
 
             switch (choice) {
                 case 1 -> bank.createAccount(scan);
@@ -31,7 +33,6 @@ public class main {
                 default -> System.out.println("Invalid Choice\n");
             }
         }
-        
 
     }
 }
