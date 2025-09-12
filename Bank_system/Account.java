@@ -1,6 +1,6 @@
 package Bank_system;
 
-public class Account{
+public abstract class Account{
     private String accountNumber, accountOwner;
     private double balance;
 
@@ -9,6 +9,8 @@ public class Account{
         this.accountOwner = accountOwner;
         this.balance = balance;
     }
+
+    public abstract void monatsabschluss();
 
     @Override
     public String toString(){
