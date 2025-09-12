@@ -10,7 +10,7 @@ public abstract class Account{
         this.balance = balance;
     }
 
-    public abstract void monatsabschluss();
+    public abstract void monthlyClosing();
 
     @Override
     public String toString(){

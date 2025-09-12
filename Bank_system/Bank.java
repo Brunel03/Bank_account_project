@@ -39,16 +39,43 @@ public class Bank {
     }
 
     public void createAccount(Scanner scanner){
-        // Infos of the account
+        
+        System.out.println("""
+                Select the Type of account that should be created
+                1- Current Account
+                2- Saving Account
+                """);
+        System.out.print("=> ");
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
         System.out.print("\nEnter the name of the account's owner: ");
         String owner = scanner.nextLine();
         System.out.print("Enter the Balance: ");
         double balance = scanner.nextDouble();
-        // create the account
-        Account account = new Account(generateAccountNumber(), owner, balance);
-        // adding it to the database
-        accountDatabase.add(account);
-        System.out.printf("\nNew Account created. Here are the informations: \n%s", account);
+        scanner.nextLine();
+
+        Account newAccount = null;
+        switch (choice) {
+            case 1 -> {
+                newAccount = new CurrentAccount(generateAccountNumber(), owner, balance);
+            }
+            case 2 -> {
+                newAccount = new SavingAccount(generateAccountNumber(), owner, balance);
+            }
+        
+            default -> {
+                System.out.println("Invalid choice\n");
+                return;
+            }
+        }
+
+        if (newAccount != null) {
+            accountDatabase.add(newAccount);
+            System.out.printf("\nNew Account created. Here are the Informations: \n%s",newAccount);
+        }
+
+
 
     }
 
@@ -80,37 +107,78 @@ public class Bank {
                 return;
             }
 
-            while (true) {
-                System.out.println(account);
-                System.out.print("""
-                        \nAvailable Operations:
-                        1- Deposit
-                        2- Withdrawal
-                        3- Check Balance
-                        4- Return to main menu
-                        Your Choice: 
+            if (account instanceof CurrentAccount ca) {
+                while (true) {
+                    System.out.println(ca);
+                    System.out.print("""
+                            \nAvailable Operations:
+                            1- Deposit
+                            2- Withdrawal
+                            3- Check Balance
+                            4- Check Monthly Closing
+                            5- Return to Main Menu 
                         """);
-                int choice = scanner.nextInt();
-                scanner.nextLine();
+                    System.out.print("Your Choice: ");
+                    int choice = scanner.nextInt();
+                    scanner.nextLine();
 
-                switch (choice) {
-                    case 1 -> {
-                        System.out.print("Enter the amount to deposit: ");
-                        double amount1 = scanner.nextDouble();
-                        account.deposit(amount1);
+                    switch (choice) {
+                        case 1 -> {
+                            System.out.print("Enter the amount to deposit: ");
+                            double amount1 = scanner.nextDouble();
+                            ca.deposit(amount1);
+                        }
+                        case 2 -> {
+                            System.out.print("Enter the amount to withdraw: ");
+                            double amount2 = scanner.nextDouble();
+                            ca.withdraw(amount2);
+                        }
+                        case 3 -> ca.checkBalance();
+                        case 4 -> ca.monthlyClosing();
+                        case 5 -> {
+                            return;
+                        }
+                        default -> {
+                            System.out.println("Invalid Input\n");
+                            return;
+                        }
                     }
-                    case 2 -> {
-                        System.out.print("Enter the amount to withdraw: ");
-                        double amount2 = scanner.nextDouble();
-                        account.withdraw(amount2);
+                }
+            } else if (account instanceof SavingAccount sa) {
+                while (true) {
+                    System.out.println(sa);
+                    System.out.println("""
+                            \nAvailable Operations:
+                            1- Deposit
+                            2- Check Balance
+                            3- Check Monthly Closing
+                            4- Return to Main Menu
+                        """);
+                    System.out.print("Your Choice: ");
+                    int choice = scanner.nextInt();
+                    scanner.nextLine();
+
+                    switch (choice) {
+                        case 1 -> {
+                            System.out.print("Enter the amount to deposit: ");
+                            double amount1 = scanner.nextDouble();
+                            sa.deposit(amount1);
+                        }
+                        case 2 -> sa.checkBalance();
+                        case 3 -> sa.monthlyClosing();
+                        case 4 -> {
+                            return;
+                        }
+                    
+                        default -> {
+                            System.out.println("Invalid Choice");
+                            return;
+                        }
                     }
-                    case 3 -> account.checkBalance();
-                    case 4 -> {
-                        return;
-                    }
-                    default -> System.out.println("Invalid Input\n");
                 }
             }
+
+            
         }
         
 
@@ -121,7 +189,8 @@ public class Bank {
             System.out.println("No account in the Database. So you can't perform a transaction\n");
             return;
         }
-
+        
+        availableAcconuts();
         System.out.print("Enter the Number of the account you want to delete: ");
         String matriculation2 = scan.nextLine();
 

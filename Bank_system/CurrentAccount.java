@@ -9,7 +9,7 @@ public class CurrentAccount extends Account{
 
     @Override
     public String toString() {
-        return String.format("Account Type: Current Account\n") + super.toString();
+        return String.format("Account Type: Current Account\n") + super.toString() + String.format("Withdrawal Limit: %.2f€\n", dispoLimit);
     }
 
     @Override
@@ -17,7 +17,7 @@ public class CurrentAccount extends Account{
         if (amount < 0 ) {
             System.out.println("The Amount to withdraw should be positive\n\n");
             return;
-        }else if (amount < this.getBalance()) {
+        }else if (amount > this.getBalance()) {
             System.out.println("You don't have enough money to withdraw this amount\n\n");
             return;
         }else if (amount > dispoLimit){
@@ -35,7 +35,7 @@ public class CurrentAccount extends Account{
     };
 
     @Override
-    public void monatsabschluss() {
+    public void monthlyClosing(){
         if (getBalance() < 0) {
             var Balance = this.getBalance();
             Balance -= 5;
@@ -43,13 +43,4 @@ public class CurrentAccount extends Account{
         }
     }
 
-    public void checkBalance() {
-        super.checkBalance();
-    }
-
-    public void deposit(double amount) {
-        super.deposit(amount);
-    }
-
-    
 }

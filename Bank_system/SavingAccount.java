@@ -11,16 +11,8 @@ public class SavingAccount extends Account{
         return interestRate;
     }
 
-    public void checkBalance() {
-        super.checkBalance();
-    }
-
-    public void deposit(double amount) {
-        super.deposit(amount);
-    }
-
     @Override
-    public void monatsabschluss() {
+    public void monthlyClosing(){
         var balance = this.getBalance();
         balance += balance * (interestRate / 12);
         setBalance(balance);
@@ -28,7 +20,7 @@ public class SavingAccount extends Account{
 
     @Override
     public String toString() {
-        return String.format("Account Type: Saving Account\n") + super.toString();
+        return String.format("Account Type: Saving Account\n") + super.toString() + String.format("Interest Rate: %.2f %%\n", getInterestRate() * 100);
     } 
 
 }

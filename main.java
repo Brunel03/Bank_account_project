@@ -30,7 +30,7 @@ public class main {
                     scan.close();
                     return;
                 }
-                default -> System.out.println("Invalid Choice\n");
+                default -> System.out.println("Invalid Choice.\n");
             }
         }
 
