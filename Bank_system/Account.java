@@ -31,6 +31,10 @@ public abstract class Account{
         return balance;
     }
 
+    public void setBalance(double balance) {
+        this.balance = balance;
+    }
+
     public void deposit(double amount){
         if (amount < 0 ) {
             System.out.println("The Amount to withdraw should be positive\n\n");
