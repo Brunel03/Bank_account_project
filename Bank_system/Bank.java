@@ -5,12 +5,10 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Bank {
-    //final String name;
     private ArrayList<Account> accountDatabase = new ArrayList<>();
-    private ArrayList<String> matriculationDatabase = new ArrayList<>();
 
     public Bank(){
-        //this.name = "Brunel International Bank";
+        
     }
 
     public String generateAccountNumber(){
@@ -22,10 +20,19 @@ public class Bank {
             }
             String accountNumber = "1001-"+ digits +"-18";
 
-            if (!matriculationDatabase.contains(accountNumber)) {
-                matriculationDatabase.add(accountNumber);
+            boolean exist = false;
+            // Verifying if the Account number has already been attribuated
+            for (Account account : accountDatabase) {
+                if (account.getAccountNumber().equals(accountNumber)) {
+                    exist = true;
+                    break;
+                }
+            }
+
+            if (!exist) {
                 return accountNumber;
             }
+            // if attribuated a new account number wil be generated
         }
     }
 
@@ -182,6 +189,59 @@ public class Bank {
         }
         
 
+    }
+
+    public void transferMoney(Scanner scan, String accountNumber1, double amountToTransfer, String accountNumber2){
+        Account account1 = findAccount(accountNumber1);
+        Account account2 = findAccount(accountNumber2);
+
+        if (account1==null || account2==null) {
+            System.out.println("One of the given account numbers doesn't exists.");
+            return;
+        }
+        if (!(account1.getClass() == account2.getClass())) {
+            System.out.printf("""
+                It isn't possible to transfer money between accounts of different types
+                Account 1: %s
+                Account 2: %s
+            """, account1.getClass(), account2.getClass());
+            return;
+        }
+        if (amountToTransfer > account1.getBalance()) {
+            System.out.printf("There isn't enough money in the Account N° %s to transfer in the Account N° %s \n", accountNumber1, accountNumber2);
+            return;
+        }
+        
+
+        System.out.printf("""
+            \n
+            Sending Account:
+            %s
+
+            Receiving Account:
+            %s
+
+            Amount to transfer: %.2f €
+        """, account1, account2, amountToTransfer);
+        System.out.print("Do you really want to do this Transfer (yes|no)?: ");
+        String ans = scan.nextLine().toLowerCase();
+
+        if (ans.equals("yes")) {
+            account1.setBalance(account1.getBalance() - amountToTransfer);
+            account2.setBalance(account2.getBalance() + amountToTransfer);
+            System.out.printf("""
+                \nTransfer done succesfully. Informations of the Transaction: 
+                Sending Account:
+                %s
+
+                Receiving Account:
+                %s
+
+                Transfered Amount: %.2f€
+            """, account1, account2, amountToTransfer);
+        }
+
+        
     }
 
     public void deleteAccount(Scanner scan){
