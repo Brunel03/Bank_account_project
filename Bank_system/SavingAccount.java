@@ -3,8 +3,8 @@ package Bank_system;
 public class SavingAccount extends Account{
     private final double interestRate = 0.02;
 
-    public SavingAccount(String accountNumber, String accountOwner, double balance) {
-        super(accountNumber, accountOwner, balance);
+    public SavingAccount(String accountNumber, String accountOwner, String dateOfCreation, double balance) {
+        super(accountNumber, accountOwner, dateOfCreation, balance);
     }
 
     public double getInterestRate() {
@@ -20,7 +20,9 @@ public class SavingAccount extends Account{
 
     @Override
     public String toString() {
-        return String.format("Account Type: Saving Account\n") + super.toString() + String.format("Interest Rate: %.2f %%\n", getInterestRate() * 100);
+        return String.format("Account Type: Saving Account\n") 
+                + super.toString() + 
+                String.format("Interest Rate: %.2f %%\n", getInterestRate() * 100);
     } 
 
 }

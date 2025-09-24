@@ -1,12 +1,13 @@
 package Bank_system;
 
 public abstract class Account{
-    private String accountNumber, accountOwner;
+    private String accountNumber, accountOwner, dateOfCreation;
     private double balance;
-
-    public Account(String accountNumber, String accountOwner, double balance){
+    
+    public Account(String accountNumber, String accountOwner, String dateOfCreation, double balance){
         this.accountNumber = accountNumber;
         this.accountOwner = accountOwner;
+        this.dateOfCreation = dateOfCreation;
         this.balance = balance;
     }
 
@@ -14,8 +15,12 @@ public abstract class Account{
 
     @Override
     public String toString(){
-        String format = String.format("Account Number: %s\nOwner's name: %s\nBalance: %.2f €\n",
-        this.accountNumber, this.accountOwner, this.balance);
+        String format = String.format("""
+            Account Number: %s
+            Owner's name: %s
+            Date of Creation: %s
+            Balance: %.2f €   
+            """,this.accountNumber, this.accountOwner,this.dateOfCreation, this.balance);
         return format;
     }
 

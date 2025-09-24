@@ -9,7 +9,7 @@ public class main {
 
         while (true) {
             System.out.println("""
-                    \n--------------- Welcome to Standard Chartered Bank ---------------
+                    \n--------------- Welcome to Brunel International Bank ---------------
                     1- Create an Account
                     2- View All Accounts
                     3- Perform Transactions on an Account

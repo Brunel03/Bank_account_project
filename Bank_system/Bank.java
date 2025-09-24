@@ -3,6 +3,8 @@ package Bank_system;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Bank {
     private ArrayList<Account> accountDatabase = new ArrayList<>();
@@ -36,6 +38,13 @@ public class Bank {
         }
     }
 
+    public String dateOfCreation(){
+        LocalDateTime currentDate = LocalDateTime.now();
+        DateTimeFormatter formater = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        String formattedDate = currentDate.format(formater);
+        return formattedDate;
+    }
+
     public Account findAccount(String accountNumber){
         for (Account account : accountDatabase){
             if (account.getAccountNumber().equals(accountNumber)) {
@@ -63,12 +72,14 @@ public class Bank {
         scanner.nextLine();
 
         Account newAccount = null;
+        var accountNumber = generateAccountNumber();
+        var dateOfCreation = dateOfCreation();
         switch (choice) {
             case 1 -> {
-                newAccount = new CurrentAccount(generateAccountNumber(), owner, balance);
+                newAccount = new CurrentAccount(accountNumber, owner, dateOfCreation, balance);
             }
             case 2 -> {
-                newAccount = new SavingAccount(generateAccountNumber(), owner, balance);
+                newAccount = new SavingAccount(accountNumber, owner, dateOfCreation, balance);
             }
         
             default -> {
@@ -79,7 +90,7 @@ public class Bank {
 
         if (newAccount != null) {
             accountDatabase.add(newAccount);
-            System.out.printf("\nNew Account created. Here are the Informations: \n%s",newAccount);
+            System.out.printf("\nNew Account created. Here are the Informations: \n\n%s",newAccount);
         }
 
 
@@ -116,7 +127,7 @@ public class Bank {
 
             if (account instanceof CurrentAccount ca) {
                 while (true) {
-                    System.out.println(ca);
+                    System.out.printf("\n%s",ca);
                     System.out.print("""
                             \nAvailable Operations:
                             1- Deposit

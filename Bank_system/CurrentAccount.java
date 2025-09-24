@@ -3,13 +3,15 @@ package Bank_system;
 public class CurrentAccount extends Account{
     private final double dispoLimit = 500;
 
-    public CurrentAccount(String accountNumber, String accountOwner, double balance) {
-        super(accountNumber, accountOwner, balance);
+    public CurrentAccount(String accountNumber, String accountOwner, String dateOfCreation, double balance) {
+        super(accountNumber, accountOwner, dateOfCreation, balance);
     }
 
     @Override
     public String toString() {
-        return String.format("Account Type: Current Account\n") + super.toString() + String.format("Withdrawal Limit: %.2f€\n", dispoLimit);
+        return String.format("Account Type: Current Account\n") 
+                + super.toString() + 
+                String.format("Withdrawal Limit: %.2f€\n", dispoLimit);
     }
 
     @Override
